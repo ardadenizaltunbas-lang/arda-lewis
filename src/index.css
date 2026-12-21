@@ -1,0 +1,388 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-carbon: #0b0d10;
+  --color-carbon-surface: #12161c;
+  --color-carbon-elevated: #171c24;
+  --color-ink-light: #f5f7fa;
+  --color-silver: #c2c8d2;
+  --color-scuderia: #e10600;
+  --color-scuderia-hover: #c60500;
+  --color-gold: #c8a96a;
+}
+
+/* Theme semantic variables — Dark (default) preserves exact requested hex palette */
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-base: #0b0d10;
+  --bg-surface: rgba(18, 22, 28, 0.56);
+  --bg-surface-soft: rgba(18, 22, 28, 0.4);
+  --bg-header: rgba(11, 13, 16, 0.76);
+  --bg-mobile-nav: rgba(11, 13, 16, 0.94);
+  --bg-modal: rgba(18, 22, 28, 0.94);
+  --bg-modal-backdrop: rgba(11, 13, 16, 0.85);
+  --bg-control: rgba(20, 24, 32, 0.72);
+  --bg-footer: rgba(11, 13, 16, 0.65);
+  --bg-subtle-hover: rgba(255, 255, 255, 0.045);
+  --bg-subtle-active: rgba(255, 255, 255, 0.075);
+  --bg-track: rgba(255, 255, 255, 0.11);
+  --bg-marquee-accent: rgba(18, 16, 16, 0.48);
+  --bg-marquee: rgba(14, 17, 22, 0.42);
+  --bg-media-frame: rgba(18, 22, 28, 0.6);
+  --bg-plate-from: rgba(24, 28, 36, 0.78);
+  --bg-plate-via: rgba(18, 22, 28, 0.62);
+  --bg-plate-to: rgba(30, 20, 16, 0.68);
+  --bg-spotlight-from: rgba(20, 24, 32, 0.72);
+  --bg-spotlight-via: rgba(18, 22, 28, 0.62);
+  --bg-spotlight-to: rgba(27, 13, 15, 0.58);
+
+  --text-primary: #f5f7fa;
+  --text-secondary: #c2c8d2;
+  --text-prose: #d2d7e0;
+  --accent-crimson: #e10600;
+  --accent-gold: #c8a96a;
+  --accent-gold-text: #c8a96a;
+
+  --border-gold: rgba(200, 169, 106, 0.22);
+  --border-gold-soft: rgba(200, 169, 106, 0.16);
+  --border-gold-strong: rgba(200, 169, 106, 0.42);
+  --node-ring: #0b0d10;
+
+  --ambient-1: rgba(225, 6, 0, 0.085);
+  --ambient-2: rgba(200, 169, 106, 0.085);
+  --ambient-3: rgba(200, 169, 106, 0.055);
+  --grid-line-a: rgba(200, 169, 106, 0.045);
+  --grid-line-b: rgba(245, 247, 250, 0.03);
+}
+
+/* Light editorial motorsport theme — warm alabaster paper with high-contrast carbon ink */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg-base: #f5f3ee;
+  --bg-surface: rgba(255, 255, 255, 0.78);
+  --bg-surface-soft: rgba(255, 255, 255, 0.62);
+  --bg-header: rgba(245, 243, 238, 0.84);
+  --bg-mobile-nav: rgba(245, 243, 238, 0.96);
+  --bg-modal: rgba(255, 254, 252, 0.97);
+  --bg-modal-backdrop: rgba(15, 18, 24, 0.52);
+  --bg-control: rgba(255, 255, 255, 0.85);
+  --bg-footer: rgba(239, 236, 229, 0.82);
+  --bg-subtle-hover: rgba(17, 20, 26, 0.045);
+  --bg-subtle-active: rgba(17, 20, 26, 0.07);
+  --bg-track: rgba(17, 20, 26, 0.12);
+  --bg-marquee-accent: rgba(236, 232, 223, 0.85);
+  --bg-marquee: rgba(242, 239, 233, 0.82);
+  --bg-media-frame: rgba(232, 228, 220, 0.75);
+  --bg-plate-from: rgba(240, 236, 228, 0.95);
+  --bg-plate-via: rgba(255, 255, 255, 0.88);
+  --bg-plate-to: rgba(234, 225, 210, 0.9);
+  --bg-spotlight-from: rgba(255, 255, 255, 0.92);
+  --bg-spotlight-via: rgba(248, 244, 237, 0.88);
+  --bg-spotlight-to: rgba(248, 234, 232, 0.82);
+
+  --text-primary: #11141a;
+  --text-secondary: #4a5260;
+  --text-prose: #2c333f;
+  --accent-crimson: #e10600;
+  --accent-gold: #c8a96a;
+  --accent-gold-text: #8c6927;
+
+  --border-gold: rgba(162, 128, 62, 0.28);
+  --border-gold-soft: rgba(162, 128, 62, 0.2);
+  --border-gold-strong: rgba(162, 128, 62, 0.48);
+  --node-ring: #f5f3ee;
+
+  --ambient-1: rgba(225, 6, 0, 0.055);
+  --ambient-2: rgba(200, 169, 106, 0.14);
+  --ambient-3: rgba(200, 169, 106, 0.09);
+  --grid-line-a: rgba(140, 105, 39, 0.075);
+  --grid-line-b: rgba(17, 20, 26, 0.04);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    transition: background-color 320ms ease, color 320ms ease;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    background-image:
+      radial-gradient(ellipse 70% 42% at 14% 8%, var(--ambient-1), transparent 68%),
+      radial-gradient(ellipse 65% 45% at 88% 22%, var(--ambient-2), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 50% 78%, var(--ambient-3), transparent 72%);
+    background-attachment: fixed;
+    transition: background-color 320ms ease, color 320ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Soft translucent card surface helper with whisper-soft hover spotlight */
+.glass-panel {
+  background-color: var(--bg-surface);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-gold);
+  transition: background-color 300ms ease, border-color 300ms ease,
+    transform 300ms ease, box-shadow 300ms ease;
+}
+
+.glass-panel:not(.fixed) {
+  position: relative;
+}
+
+.glass-panel:not(.fixed)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(200, 169, 106, 0.11),
+    rgba(225, 6, 0, 0.04) 42%,
+    transparent 70%
+  );
+  transition: opacity 320ms ease;
+}
+
+html[data-theme="light"] .glass-panel:not(.fixed)::before {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(200, 169, 106, 0.18),
+    rgba(225, 6, 0, 0.05) 45%,
+    transparent 70%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .glass-panel:not(.fixed):hover::before {
+    opacity: 1;
+  }
+}
+
+.glass-panel-soft {
+  background-color: var(--bg-surface-soft);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-gold-soft);
+  transition: background-color 300ms ease, border-color 300ms ease;
+}
+
+/* Whisper-soft oversized editorial watermark numerals */
+.ghost-numeral {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(200, 169, 106, 0.14);
+  opacity: 0.9;
+  will-change: transform;
+}
+
+html[data-theme="light"] .ghost-numeral {
+  -webkit-text-stroke: 1px rgba(140, 105, 39, 0.18);
+  opacity: 0.85;
+}
+
+/* Airy grid hairline texture with very low opacity */
+.carbon-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line-a) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-b) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Hide scrollbars cleanly on horizontal mobile filter strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Enhanced compositor-only scroll reveal transitions */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0) scale(0.985);
+  transition: opacity 780ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 820ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-up {
+  transform: translate3d(0, 34px, 0) scale(0.985);
+}
+
+.reveal-left {
+  transform: translate3d(-34px, 0, 0);
+}
+
+.reveal-right {
+  transform: translate3d(34px, 0, 0);
+}
+
+.reveal-scale {
+  transform: translate3d(0, 20px, 0) scale(0.94);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Infinite marquee divider */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Soft modal & tab transitions */
+@keyframes modal-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.975) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-modal-enter {
+  animation: modal-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-in {
+  animation: fade-in 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Thin progress line at top of viewport driven by CSS transform scaleX */
+.scroll-progress-bar {
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Gentle animated-keyframe breathing drift for illustrated portraits */
+@keyframes ken-burns-drift {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.04) translate3d(-0.5%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-illustration-drift {
+  animation: ken-burns-drift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Dynamic comic/anime speed-line sheen sweep on hover */
+@keyframes ink-sweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.38;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.group:hover .ink-sweep-beam {
+  animation: ink-sweep 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Illustrated card 3D perspective stage */
+.tilt-stage {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 280ms ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal,
+  .reveal-up,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .marquee-track,
+  .animate-illustration-drift {
+    animation: none;
+  }
+
+  .group:hover .ink-sweep-beam {
+    animation: none;
+  }
+
+  .tilt-stage {
+    transition: none;
+    transform: none !important;
+  }
+
+  .animate-modal-enter,
+  .animate-panel-in {
+    animation: none;
+  }
+}

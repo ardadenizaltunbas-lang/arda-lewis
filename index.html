@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/assets/aistudio/LH_Monogram_1x_08583a53.png" />
+    <title>Lewis Hamilton — Miras ve Hız</title>
+    <meta
+      name="description"
+      content="Sir Lewis Hamilton'ın Formula 1 kariyerini, pist dışı projelerini, kronolojisini, yetenek profilini ve doğrulanmış kaynakçasını sunan çift dilli (TR/EN) modern web şablonu."
+    />
+    <meta property="og:title" content="Lewis Hamilton — Miras ve Hız" />
+    <meta
+      property="og:description"
+      content="Sir Lewis Hamilton'ın Formula 1 kariyerini, pist dışı projelerini, kronolojisini, yetenek profilini ve doğrulanmış kaynakçasını sunan çift dilli (TR/EN) modern web şablonu."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('lh_monograph_theme');
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.classList.toggle('light', theme === 'light');
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      })();
+    </script>
+  </head>
+  <body class="antialiased selection:bg-[#E10600] selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

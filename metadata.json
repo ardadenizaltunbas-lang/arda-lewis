@@ -1,0 +1,6 @@
+{
+  "name": "Lewis Hamilton — Miras ve Hız",
+  "description": "Sir Lewis Hamilton'ın Formula 1 kariyerini, pist dışı projelerini, kronolojisini, yetenek profilini ve doğrulanmış kaynakçasını sunan çift dilli (TR/EN) modern web şablonu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
